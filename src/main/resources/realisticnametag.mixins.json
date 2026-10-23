@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.hikoma0000.realisticnametag.mixin",
+  "compatibilityLevel": "${java}",
+  "mixins": [
+  ],
+  "client": [
+    "client.EntityRendererMixin",
+    "client.RenderSystemMixin",
+    "client.compat.VoiceChatCompatMixin"
+  ],
+  "server": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

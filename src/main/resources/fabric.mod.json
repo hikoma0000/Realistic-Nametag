@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "${description}",
+  "authors": ["${authors}"],
+  "contact": {
+    "sources": "https://github.com/hikoma0000/Realistic-Nametag",
+    "issues": "https://github.com/hikoma0000/Realistic-Nametag/issues"
+  },
+  "license": "${license}",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["io.github.hikoma0000.realisticnametag.fabric.RealisticNametagFabric"],
+    "client": ["io.github.hikoma0000.realisticnametag.fabric.RealisticNametagFabricClient"]
+  },
+  "mixins": ["realisticnametag.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft}"
+  }
+}
