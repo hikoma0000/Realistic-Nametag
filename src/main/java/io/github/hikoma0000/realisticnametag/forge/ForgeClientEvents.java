@@ -1,6 +1,6 @@
 package io.github.hikoma0000.realisticnametag.forge;
 
-//? if forge {
+//? if forge && >=1.20 {
 /*import io.github.hikoma0000.realisticnametag.RealisticNametag;
 import io.github.hikoma0000.realisticnametag.client.DelayedNametagRenderer;
 import net.minecraftforge.api.distmarker.Dist;
@@ -13,7 +13,7 @@ public class ForgeClientEvents {
 
     @SubscribeEvent
     public static void onRenderLevelStage(RenderLevelStageEvent event) {
-        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
             DelayedNametagRenderer.INSTANCE.flush();
         }
     }

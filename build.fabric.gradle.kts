@@ -25,6 +25,7 @@ val resourceProps = mapOf(
     "license" to property("mod_license") as String,
     "minecraft" to (findProperty("minecraft_version_range") as String? ?: minecraftVersion),
     "loader" to fabricLoaderVersion.substringBeforeLast('.'),
+    "fabric_api_id" to if (sc.current.parsed <= "1.19.4") "fabric" else "fabric-api",
 )
 
 dependencies {
@@ -76,8 +77,10 @@ tasks {
         filesMatching("fabric.mod.json") { expand(props) }
 
         val mixinJava = "JAVA_${requiredJava.majorVersion}"
+        val networkMixins = if (sc.current.parsed >= "1.20.5") "\"network.ServerConfigurationPacketListenerImplAccessor\"" else ""
         inputs.property("mixin_java", mixinJava)
-        filesMatching("*.mixins.json") { expand("java" to mixinJava) }
+        inputs.property("network_mixins", networkMixins)
+        filesMatching("*.mixins.json") { expand("java" to mixinJava, "network_mixins" to networkMixins) }
 
         exclude("META-INF/neoforge.mods.toml", "META-INF/mods.toml", "pack.mcmeta")
     }

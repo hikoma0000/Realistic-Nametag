@@ -21,8 +21,9 @@ val compatLibs = rootProject.file("libs/${sc.current.project}")
 val modVersion = property("mod_version") as String
 val resourceProps = mapOf(
     "minecraft_version_range" to (findProperty("minecraft_version_range") as String? ?: "[$minecraftVersion]"),
-    "neo_version_range" to "[${neoVersion.substringBeforeLast('.')},)",
+    "neo_version_range" to (findProperty("neo_version_range") as String? ?: "[${neoVersion.substringBeforeLast('.')},)"),
     "resource_pack_format" to property("resource_pack_format") as String,
+    "logo_property" to if (sc.current.parsed >= "26.2") "iconFile" else "logoFile",
     "mod_id" to modId,
     "mod_name" to property("mod_name") as String,
     "mod_license" to property("mod_license") as String,
@@ -39,16 +40,18 @@ repositories {
 }
 
 dependencies {
-    implementation(property("configured_dependency") as String)
+    (findProperty("configured_dependency") as String?)?.let { implementation(it) }
     runtimeOnly(fileTree(compatLibs) { include("*.jar") })
 }
 
 neoForge {
     version = neoVersion
 
-    parchment {
-        mappingsVersion = property("parchment_mappings_version") as String
-        minecraftVersion = property("parchment_minecraft_version") as String
+    (findProperty("parchment_mappings_version") as String?)?.let { mappings ->
+        parchment {
+            mappingsVersion = mappings
+            minecraftVersion = property("parchment_minecraft_version") as String
+        }
     }
 
     mods {
@@ -102,12 +105,16 @@ tasks {
         val props = resourceProps
         inputs.properties(props)
         filesMatching(listOf("META-INF/neoforge.mods.toml", "pack.mcmeta")) { expand(props) }
+        if (sc.current.parsed < "1.20.5") filesMatching("META-INF/neoforge.mods.toml") { name = "mods.toml" }
 
         val mixinJava = "JAVA_${requiredJava.majorVersion}"
         inputs.property("mixin_java", mixinJava)
-        filesMatching("*.mixins.json") { expand("java" to mixinJava) }
+        val networkMixins = if (sc.current.parsed >= "1.20.5") "\"network.ServerConfigurationPacketListenerImplAccessor\"" else ""
+        inputs.property("network_mixins", networkMixins)
+        filesMatching("*.mixins.json") { expand("java" to mixinJava, "network_mixins" to networkMixins) }
 
         exclude("fabric.mod.json", "META-INF/mods.toml")
+        if (sc.current.parsed >= "1.21.9") exclude("pack.mcmeta")
     }
 
     named("createMinecraftArtifacts") {

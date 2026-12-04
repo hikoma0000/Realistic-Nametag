@@ -21,7 +21,7 @@ val compatLibs = rootProject.file("libs/${sc.current.project}")
 val modVersion = property("mod_version") as String
 val resourceProps = mapOf(
     "minecraft_version_range" to (findProperty("minecraft_version_range") as String? ?: "[$mcVersion]"),
-    "forge_version_range" to "[${forgeLoaderVersion.substringBefore('.')},)",
+    "forge_version_range" to (findProperty("forge_version_range") as String? ?: "[${forgeLoaderVersion.substringBefore('.')},)"),
     "resource_pack_format" to property("resource_pack_format") as String,
     "mod_id" to modId,
     "mod_name" to property("mod_name") as String,
@@ -92,7 +92,7 @@ dependencies {
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:${property("mixinextras_version")}")!!)
     implementation(jarJar("io.github.llamalad7:mixinextras-forge:${property("mixinextras_version")}")!!)
 
-    modImplementation(property("configured_dependency") as String)
+    (findProperty("configured_dependency") as String?)?.let { modImplementation(it) }
     compatLibs.listFiles { file -> file.extension == "jar" }?.forEach { modRuntimeOnly(":${it.nameWithoutExtension}") }
 }
 
@@ -118,7 +118,7 @@ tasks {
         inputs.property("mixin_java", mixinJava)
         inputs.property("mixin_refmap", refmapLine)
         filesMatching("*.mixins.json") {
-            expand("java" to mixinJava)
+            expand("java" to mixinJava, "network_mixins" to "\"network.ServerLoginPacketListenerImplMixin\"")
             filter { line -> if (line.trimStart().startsWith("\"package\"")) "$line\n$refmapLine" else line }
         }
 

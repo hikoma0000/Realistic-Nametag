@@ -19,7 +19,7 @@
   "mixins": ["realisticnametag.mixins.json"],
   "depends": {
     "fabricloader": ">=${loader}",
-    "fabric-api": "*",
+    "${fabric_api_id}": "*",
     "minecraft": "${minecraft}"
   }
 }

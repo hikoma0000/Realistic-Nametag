@@ -3,10 +3,11 @@
   "minVersion": "0.8",
   "package": "io.github.hikoma0000.realisticnametag.mixin",
   "compatibilityLevel": "${java}",
-  "mixins": [
-  ],
+  "mixins": [${network_mixins}],
   "client": [
     "client.EntityRendererMixin",
+    "client.LevelRendererMixin",
+    "client.OutlineBufferSourceMixin",
     "client.RenderSystemMixin",
     "client.compat.VoiceChatCompatMixin"
   ],
